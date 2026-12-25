@@ -8,13 +8,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: Android64, os: ubuntu-latest, target: Android64 }
-          - { name: Android32, os: ubuntu-latest, target: Android32 }
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+        target: [Android64, Android32]
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ekstrak project
+        run: |
+          unzip -o *.zip
+          cp -a OPTIMIZE/. .
+          rm -rf OPTIMIZE
       - uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
